@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict'
+import {seed,generate} from './pet.mjs'
+assert.equal(seed('00AA0080'),'00aa0080')
+assert.equal(seed('cafe\u0301'),seed('café'))
+const a=generate(['lichen'],'card',0)
+const b=generate(['lichen'],'card',86400000)
+assert.notEqual(a.svg,b.svg)
+assert.equal(a.names,b.names)
+assert.equal(a.link,b.link)
+assert.equal(a.svg,generate([seed('lichen')],'card',0).svg)
+assert.match(generate(['winter','spring'],'pair').svg,/width="684"/)
+assert.match(generate(['a'],'avatar').svg,/width="512"/)
+assert.doesNotMatch(generate(['<script>alert(1)</script>']).svg,/script|href=|onload|foreignObject/)
+assert.throws(()=>generate([]))
+console.log('Pet cards passed')
