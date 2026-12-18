@@ -29,15 +29,17 @@ export function generate(words,option='card',time=Date.now()){
  const host='https://unform-tools.13angels444.workers.dev'
  const pairs=pets.map(x=>x.hex).join('-')
  const link=host+'/pixel-pet?via=badge'+(pets.length===2?'&feature=duet':'')+'#'+pairs
- return {svg,link,names,markdown:pets.map(x=>'[!['+x.name+']('+host+'/cards/'+x.hex+'.svg)]('+link+')').join(' ')}
+ const challenge=host+'/pet-pairs?via=challenge#'+pets[0].hex+'-6'
+ const playable='[![Play my Pet Pairs memory board]('+host+'/cards/'+pets[0].hex+'.svg)]('+challenge+')'
+ return {svg,link,names,challenge,playable,markdown:pets.map(x=>'[!['+x.name+']('+host+'/cards/'+x.hex+'.svg)]('+link+')').join(' ')}
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const [mode,...words]=process.argv.slice(2)
- if(!['avatar','card','pair','markdown','link'].includes(mode)||!words.length||words.length>2||((mode==='avatar'||mode==='card')&&words.length!==1)||(mode==='pair'&&words.length!==2)){
-  console.error('Usage: node pet.mjs avatar|card|pair|markdown|link "pet seed" ["friend seed"]')
+ if(!['avatar','card','pair','markdown','link','challenge','playable'].includes(mode)||!words.length||words.length>2||((['avatar','card','challenge','playable'].includes(mode))&&words.length!==1)||(mode==='pair'&&words.length!==2)){
+  console.error('Usage: node pet.mjs avatar|card|pair|markdown|link|challenge|playable "pet seed" ["friend seed"]')
   process.exitCode=2
  }else{
   const result=generate(words,mode==='avatar'?mode:'card')
-  console.log(mode==='markdown'?result.markdown:mode==='link'?result.link:result.svg)
+  console.log(['challenge','playable','markdown','link'].includes(mode)?result[mode]:result.svg)
  }
 }

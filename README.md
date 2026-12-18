@@ -37,6 +37,17 @@ node pet.mjs link moon juniper
 
 The second command makes a two-pet link. Try swapping a friend's seed for one of yours.
 
+## Put a playable challenge on your profile
+
+[Play today’s six pairs](https://unform-tools.13angels444.workers.dev/pet-pairs?via=badge) or [try Bean’s fixed board](https://unform-tools.13angels444.workers.dev/pet-pairs?via=challenge#9e78b43e-6). Match the pets, then copy your move target to challenge a friend on the same board.
+
+```sh
+node pet.mjs challenge bean
+node pet.mjs playable bean
+```
+
+The first command prints a fixed board link. The second prints a Markdown card that opens it. The seed sets the layout. The card’s mascot need not appear on the board. The status changes daily while the linked challenge stays the same. A web connection is needed to play.
+
 ## How seeds work
 
 Eight hexadecimal characters select a design directly. For other text, the program normalizes the string to NFC and takes the first eight hex characters of its SHA-256 digest. The drawing uses a seeded pattern of rectangles. The browser and the CLI share the same renderer.
