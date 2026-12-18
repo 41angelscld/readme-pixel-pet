@@ -1,0 +1,70 @@
+name: Verify utility and hosted links
+on:
+  push:
+    branches: [main]
+    paths: ["*.mjs", "demo.edi", ".github/workflows/verify.yml"]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 8 * * *"
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == '41angelscld/readme-pixel-pet' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check the public source at this commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git fetch -q --no-tags --depth=1 https://github.com/41angelscld/readme-pixel-pet.git "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node test.mjs
+      - name: Verify the untracked public routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          probe() {
+            curl --fail --silent --show-error --proto "=https" --max-time 15 --retry 1 -A "UNFORM public link monitor" -H "DNT: 1" "https://unform-tools.13angels444.workers.dev/$1" -o "$RUNNER_TEMP/response"
+          }
+          probe health
+          jq -e '.database == true and .scheduler == "recent"' "$RUNNER_TEMP/response" >/dev/null
+          probe qa/pet-pairs
+          grep -Fq 'data-token=""' "$RUNNER_TEMP/response"
+          grep -Fq 'id="board"' "$RUNNER_TEMP/response"
+          probe cards/19e05df6.svg
+          grep -Fq "<svg" "$RUNNER_TEMP/response"
+  release:
+    if: github.event_name == 'push' && github.repository == '41angelscld/readme-pixel-pet' && github.event.before == '9ee1b48fe0c331d7f8bd3819d96c21509d32823c' && github.ref == 'refs/heads/main'
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Publish exactly the tested 1.0 source revision once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: 41angelscld/readme-pixel-pet
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.0 >/dev/null 2>&1; then exit 0; fi
+          if gh api "repos/$GH_REPO/git/ref/tags/v1.0.0" >/dev/null 2>&1; then echo "Existing tag, skipping release"; exit 0; fi
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          Download the source archive and run with Node.js 20 or newer. No packages or credentials required.
+          
+              node test.mjs
+              node pet.mjs avatar cactus > avatar.svg
+              node pet.mjs pair moon juniper > pair.svg
+              node pet.mjs playable bean
+          
+          The third pet command prints Markdown for a profile card. Friends open the same board and can share a move target. Generated SVGs work offline. The hosted card and game need the web. Never use secrets as seeds.
+          
+          [Play the daily board](https://unform-tools.13angels444.workers.dev/pet-pairs?via=badge) · [Make a pixel pet](https://unform-tools.13angels444.workers.dev/pixel-pet?via=badge&feature=badge)
+          
+          These free tools run independently of UNFORM’s paid MOTE app.
+          NOTES
+          gh release create v1.0.0 --target 9ee1b48fe0c331d7f8bd3819d96c21509d32823c --title "README Pixel Pet 1.0 · Playable profile cards" --notes-file "$RUNNER_TEMP/notes.md"
