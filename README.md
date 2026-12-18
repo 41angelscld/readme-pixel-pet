@@ -1,8 +1,8 @@
 # README Pixel Pet
 
-**[Meet MOTE](https://unform-mote.pages.dev/) · [See plans from 2.99 USDC](https://unform-mote.pages.dev/premium.html?uf=x900000007A)** — Turn a public Solana address into a 3D desktop companion. The free pixel pet below is separate.
+**[Meet MOTE — official product website](https://unform-mote.pages.dev/) · [See plans from 2.99 USDC](https://unform-mote.pages.dev/premium.html?uf=x900000007A)** — Turn a public Solana address into a 3D desktop companion. The free pixel pet below is separate.
 
-[![A portrait of Bean Bloom and Pip Drift](pair.svg)](https://unform-tools.13angels444.workers.dev/pixel-pet?via=badge&feature=duet#9e78b43e-17840323)
+[![A portrait of Bean Bloom and Pip Drift](pair.svg)](https://unform-mote.pages.dev/)
 
 Make a tiny companion for your profile. The same seed gives you the same creature. Each one has a name, a palette and a daily status.
 
