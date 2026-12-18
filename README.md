@@ -56,4 +56,18 @@ The CLI makes no network requests. Publishing a hosted badge lets the image host
 
 Run `node test.mjs` to check reproducibility, output sizes and safe rendering.
 
+## For profile galleries and personal blogs
+
+[Pixel pet tools RSS feed](https://unform-tools.13angels444.workers.dev/updates/mote.xml) · [Preview a rotating link](https://unform-tools.13angels444.workers.dev/place/mote)
+
+Offer visitors a way to make their own pet or try the daily board. Paste this in a page you control that allows HTML frames. The selection updates automatically. The frame loads from UNFORM without scripts, cookies or event tracking. Opening a tool takes the reader to UNFORM in a new tab.
+
+```html
+<iframe title="Pixel pet tools by UNFORM" src="https://unform-tools.13angels444.workers.dev/place/mote"
+  width="100%" height="190" loading="lazy" referrerpolicy="no-referrer"
+  sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+```
+
+For a GitHub README, use a [plain Markdown link](https://unform-tools.13angels444.workers.dev/updates/mote.xml) to the feed instead.
+
 Built by UNFORM, the maker of [MOTE](https://unform-mote.pages.dev/). This free pixel tool is independent of the paid 3D companion app. Pixel pets cannot be imported into MOTE. [Privacy](https://unform-tools.13angels444.workers.dev/privacy) · [Impressum](https://unform-tools.13angels444.workers.dev/impressum)
