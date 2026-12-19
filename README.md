@@ -72,4 +72,4 @@ Offer visitors a way to make their own pet or try the daily board. Paste this in
 
 For a GitHub README, use a [plain Markdown link](https://unform-tools.13angels444.workers.dev/updates/mote.xml) to the feed instead.
 
-Built by UNFORM, the maker of [MOTE](https://unform-mote.pages.dev/). This free pixel tool is independent of the paid 3D companion app. Pixel pets cannot be imported into MOTE. [Privacy](https://unform-tools.13angels444.workers.dev/privacy) · [Impressum](https://unform-tools.13angels444.workers.dev/impressum)
+Built by UNFORM, the maker of [MOTE](https://unform-mote.pages.dev/). This free pixel tool is independent of the paid 3D companion app. Pixel pets cannot be imported into MOTE. [Privacy](https://unform-tools.13angels444.workers.dev/privacy)
