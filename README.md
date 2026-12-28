@@ -8,6 +8,8 @@ Make a tiny companion for your profile. The same seed gives you the same creatur
 
 **[Make a pet in your browser](https://unform-tools.13angels444.workers.dev/pixel-pet?via=badge&feature=badge)** or run the two small JavaScript modules locally. No packages, tokens, API keys or wallet required.
 
+**Try the three bugs from our Short.** Capitalization changes the design. Open [`bug` · Tofu Cloud](https://unform-tools.13angels444.workers.dev/pixel-pet?via=badge#ecb53f36), [`Bug` · Tofu Orbit](https://unform-tools.13angels444.workers.dev/pixel-pet?via=badge#703a5028) or [`BUG` · Nori Dust](https://unform-tools.13angels444.workers.dev/pixel-pet?via=badge#70a99aa3) to use one on your profile.
+
 ## See the 3D companion
 
 [Watch MOTE in action (1:59)](https://unform-mote.pages.dev/#film) to see a creature move from its island to the desktop. You can watch without a wallet or license.
