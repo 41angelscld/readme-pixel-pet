@@ -8,6 +8,12 @@ Make a tiny companion for your profile. The same seed gives you the same creatur
 
 **[Make a pet in your browser](https://unform-tools.13angels444.workers.dev/pixel-pet?via=badge&feature=badge)** or run the two small JavaScript modules locally. No packages, tokens, API keys or wallet required.
 
+## See the 3D companion
+
+[Watch MOTE in action (1:59)](https://unform-mote.pages.dev/#film) to see a creature move from its island to the desktop. You can watch without a wallet or license.
+
+UNFORM also welcomes offers for the full MOTE app and its original IP. [See what’s included and contact UNFORM on Exit.so](https://exit.so/startups/mote).
+
 ## Use it offline
 
 With Node.js 20 or newer, run these commands from the repository directory.
